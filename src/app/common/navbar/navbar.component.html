@@ -1,0 +1,107 @@
+<nav class="navbar navbar-expand-xl fixed-top custom-luxury-nav">
+  <div class="container-fluid px-3 px-sm-4 px-md-5 nav-wrapper-shelf">
+    <!-- Left Logo & Brand Name Compound Container -->
+    <a
+      class="navbar-brand d-flex align-items-center gap-2 gap-sm-3 text-decoration-none"
+      [routerLink]="['/']"
+      fragment="home"
+      (click)="closeNavigation()"
+    >
+      <img
+        src="assets/images/logo-CxNXDShG.png"
+        alt="BornBliss Logo"
+        class="nav-logo-img"
+      />
+      <span class="nav-company-title text-uppercase tracking-widest fw-bold"
+        >11BornBliss</span
+      >
+    </a>
+
+    <!-- Hamburger Trigger (Hidden automatically on desktop viewports) -->
+    <button
+      class="navbar-toggler border-0 p-2 shadow-none ms-auto"
+      type="button"
+      (click)="toggleNavigation()"
+      [attr.aria-expanded]="isMenuExpanded"
+      aria-label="Toggle navigation Layout"
+    >
+      <div class="luxury-burger" [class.open]="isMenuExpanded">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </button>
+
+    <!-- Navigation Menu Wrapper -->
+    <div
+      class="collapse navbar-collapse justify-content-end"
+      [class.show]="isMenuExpanded"
+    >
+      <ul class="navbar-nav align-items-center gap-xl-4 m-0 p-0 list-unstyled">
+        <li class="nav-item">
+          <a
+            class="nav-link-anchor"
+            [routerLink]="['/']"
+            fragment="home"
+            (click)="closeNavigation()"
+            >Home</a
+          >
+        </li>
+
+        <!-- FIXED: Added modern, explicit pathing router-link targeting your newly set up therapy-showcase route -->
+        <li class="nav-item">
+          <a
+            class="nav-link-anchor"
+            routerLink="therapy-showcase"
+            routerLinkActive="active-link"
+            (click)="closeNavigation()"
+            >Services</a
+          >
+        </li>
+
+        <!-- FIXED: Updated to point to your explicit about page standalone path -->
+        <li class="nav-item">
+          <a
+            class="nav-link-anchor"
+            routerLink="about"
+            routerLinkActive="active-link"
+            (click)="closeNavigation()"
+            >About</a
+          >
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link-anchor"
+            [routerLink]="['/']"
+            fragment="testimonials"
+            (click)="closeNavigation()"
+            >Testimonials</a
+          >
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link-anchor"
+            [routerLink]="['/']"
+            fragment="book-now"
+            (click)="closeNavigation()"
+            >Book Now</a
+          >
+        </li>
+
+        <!-- Keeps your dedicated conversion form routing path cleanly isolated -->
+        <li class="nav-item mt-3 mt-xl-0 ms-xl-2 nav-cta-item">
+          <a
+            class="nav-cta-pill d-inline-block text-decoration-none text-center fw-semibold text-white"
+            routerLink="booking-form"
+            routerLinkActive="active-cta"
+            (click)="closeNavigation()"
+          >
+            Book a Session
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

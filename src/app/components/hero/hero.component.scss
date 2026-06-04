@@ -1,0 +1,289 @@
+// Brand Luxury Theme Tokens
+$text-mauve-dark: #6e5564;
+$luxury-teal: #5cb3bd;
+$royal-indigo: #3155b9;
+$dark-charcoal: #1a1a1a;
+$white: #ffffff;
+
+$ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+$transition-smooth: all 0.45s $ease-out-quint;
+
+.hero-split-section {
+    background-color: #fbfbfa;
+    overflow: hidden;
+    width: 100%;
+
+    // Desktop padding standards layout variables
+    padding-top: 6.5rem;
+    padding-bottom: 5.5rem;
+    min-height: calc(100vh - 90px);
+
+    // FIXED: Fluid real-time padding calculation logic to safely resolve overlapping text beneath fixed navbar wrappers
+    @media (max-width: 1199.98px) {
+        padding-top: calc(75px + 2rem) !important;
+        padding-bottom: 3.5rem !important;
+        min-height: auto;
+    }
+
+    @media (max-width: 576px) {
+        padding-top: calc(75px + 1rem) !important;
+        padding-bottom: 2.5rem !important;
+    }
+
+    // LEFT COMPONENT: VIDEO FRAME LAYOUT CONTAINER
+    .video-frame-wrapper {
+        position: relative;
+        width: 100%;
+        height: 540px;
+        background-color: $dark-charcoal;
+
+        // Fluid downward scale rules across specific mobile breakpoint thresholds
+        @media (max-width: 1200px) {
+            height: 460px;
+        }
+
+        @media (max-width: 991.98px) {
+            height: 420px;
+        }
+
+        @media (max-width: 576px) {
+            height: 280px;
+        }
+
+        .hero-embedded-video {
+            transform: scale(1.01);
+            will-change: transform;
+        }
+
+        .video-overlay {
+            background: linear-gradient(180deg, rgba($dark-charcoal, 0.08) 0%, rgba($dark-charcoal, 0.24) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .floating-badge {
+            bottom: 24px;
+            left: 24px;
+            z-index: 2;
+            background: rgba(26, 26, 26, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 30px;
+            border: 1px solid rgba($white, 0.15);
+
+            @media (max-width: 576px) {
+                bottom: 14px;
+                left: 14px;
+                padding: 6px 12px !important;
+            }
+
+            .pulse-dot {
+                width: 7px;
+                height: 7px;
+                background-color: $luxury-teal;
+                border-radius: 50%;
+                display: inline-block;
+                animation: badgePulse 2.2s infinite ease-in-out;
+            }
+        }
+
+        // Professional Playback Action Trigger Circular Ring Shell
+        .video-control-btn {
+            bottom: 24px;
+            right: 24px;
+            z-index: 3;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba($white, 0.18);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba($white, 0.3) !important;
+            transition: $transition-smooth;
+
+            @media (max-width: 576px) {
+                bottom: 14px;
+                right: 14px;
+                width: 38px;
+                height: 38px;
+            }
+
+            &:hover {
+                background: rgba($white, 0.28);
+                transform: scale(1.06);
+                box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+            }
+
+            &:active {
+                transform: scale(0.96);
+            }
+        }
+    }
+
+    // RIGHT COMPONENT: EDITORIAL COPY PANEL FRAMEWORK
+    .info-content-panel {
+        word-wrap: break-word;
+    }
+
+    .subtitle-accent {
+        color: $luxury-teal;
+        font-size: 0.8rem;
+        letter-spacing: 0.22em;
+        line-height: 1.2;
+
+        @media (max-width: 576px) {
+            font-size: 0.72rem;
+            letter-spacing: 0.16em;
+        }
+    }
+
+    .headline-text {
+        line-height: 1.22;
+        color: $dark-charcoal;
+        font-size: clamp(1.75rem, 4vw, 3.2rem);
+        letter-spacing: -0.02em;
+
+        @media (max-width: 576px) {
+            line-height: 1.25;
+            margin-bottom: 0.85rem !important;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, $luxury-teal 0%, $royal-indigo 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+    }
+
+    .lead-text {
+        font-size: 1.05rem;
+        line-height: 1.65;
+        max-width: 560px;
+
+        @media (max-width: 576px) {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            margin-bottom: 1.75rem !important;
+        }
+    }
+
+    // BENTO BOX ADVANTAGE CARDS LAYOUT GRID
+    .feature-grid-wrapper {
+        @media (max-width: 576px) {
+            gap: 0.75rem !important; // Keeps spacing compact on narrow screens
+        }
+    }
+
+    .feature-meta-card {
+        background-color: $white;
+        border-radius: 14px;
+        border: 1px solid rgba(0, 0, 0, 0.02);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.005);
+        transition: $transition-smooth;
+
+        @media (max-width: 576px) {
+            padding: 1.25rem !important;
+        }
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 32px rgba($text-mauve-dark, 0.06);
+            border-color: rgba($luxury-teal, 0.18);
+        }
+
+        .card-sub-title {
+            @media (max-width: 576px) {
+                font-size: 0.85rem !important;
+                margin-bottom: 0.35rem !important;
+            }
+        }
+
+        .icon-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: rgba($luxury-teal, 0.06);
+            color: $royal-indigo;
+
+            @media (max-width: 576px) {
+                width: 32px;
+                height: 32px;
+                margin-bottom: 0.75rem !important;
+            }
+
+            .step-number {
+                font-size: 0.8rem;
+                color: $royal-indigo;
+                letter-spacing: -0.01em;
+            }
+        }
+    }
+
+    // GRADIENT CTA CONVERSION PILL LINK BUTTON
+    .hero-primary-cta {
+        font-size: 0.85rem;
+        letter-spacing: 0.04em;
+        padding: 0.85rem 2.5rem;
+        background: linear-gradient(135deg, $luxury-teal 0%, $royal-indigo 100%);
+        border-radius: 50px;
+        box-shadow: 0 4px 16px rgba($royal-indigo, 0.22);
+        transition: $transition-smooth;
+
+        @media (max-width: 576px) {
+            width: 100%;
+            padding: 0.8rem 0;
+            margin-top: 0.5rem;
+        }
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba($royal-indigo, 0.38);
+            filter: brightness(1.02);
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+}
+
+// Global Text Utilities Overrides Context
+.tracking-widest {
+    letter-spacing: 0.22em;
+}
+
+.tracking-wide {
+    letter-spacing: 0.08em;
+}
+
+.font-xs {
+    font-size: 0.68rem;
+}
+
+.font-sm {
+    font-size: 0.84rem;
+    line-height: 1.55;
+}
+
+.text-balanced {
+    text-wrap: balance;
+}
+
+// Dynamic Radial Ambient Pulse Vector Frame Keyframes Loop
+@keyframes badgePulse {
+    0% {
+        transform: scale(0.94);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: scale(1.06);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.94);
+        opacity: 0.6;
+    }
+}

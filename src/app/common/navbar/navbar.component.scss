@@ -1,0 +1,223 @@
+// Custom Brand Variables
+$text-mauve-dark: #6e5564;
+$gradient-pink-start: #5cb3bd;
+$gradient-pink-end: #3155b9;
+$white: #ffffff;
+
+$ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
+.custom-luxury-nav {
+    background-color: rgba($white, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.01);
+    z-index: 1050;
+    padding: 0 !important; // Controlled using the inner shelf height instead
+
+    // Bounding structural bar container wrapper
+    .nav-wrapper-shelf {
+        height: 90px; // Solid, continuous baseline height on desktop screens
+        transition: height 0.35s $ease-out-quint;
+
+        @media (max-width: 1199.98px) {
+            height: 75px; // Balanced safely for tablet / smartphone configurations
+        }
+    }
+
+    .nav-logo-img {
+        height: 64px;
+        width: auto;
+        object-fit: contain;
+        transition: transform 0.3s $ease-out-quint;
+
+        @media (max-width: 576px) {
+            height: 46px;
+        }
+    }
+
+    .nav-company-title {
+        color: $text-mauve-dark;
+        font-size: 1.25rem;
+        letter-spacing: 0.16em;
+        white-space: nowrap;
+
+        @media (max-width: 768px) {
+            font-size: 1.05rem;
+            letter-spacing: 0.1em;
+        }
+    }
+
+    .navbar-brand:hover {
+        .nav-company-title {
+            color: $gradient-pink-start;
+        }
+
+        .nav-logo-img {
+            transform: scale(1.02);
+        }
+    }
+
+    .nav-link-anchor {
+        font-size: 0.92rem;
+        font-weight: 500;
+        color: $text-mauve-dark;
+        text-decoration: none;
+        letter-spacing: 0.01em;
+        padding: 0.5rem 0.25rem;
+        display: inline-block;
+        position: relative;
+        transition: color 0.25s ease;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1.5px;
+            background-color: $gradient-pink-start;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s $ease-out-quint;
+        }
+
+        &:hover {
+            color: $gradient-pink-end;
+
+            &::after {
+                transform: scaleX(1);
+                transform-origin: left;
+            }
+        }
+    }
+
+    .nav-cta-pill {
+        font-size: 0.88rem;
+        letter-spacing: 0.04em;
+        text-uppercase: uppercase;
+        padding: 0.65rem 1.8rem;
+        background: linear-gradient(135deg, $gradient-pink-start 0%, $gradient-pink-end 100%);
+        border-radius: 50px;
+        box-shadow: 0 4px 14px rgba($gradient-pink-start, 0.2);
+        transition: all 0.3s $ease-out-quint;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba($gradient-pink-start, 0.35);
+            filter: brightness(1.03);
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+}
+
+// Custom CSS Minimalist Hamburger Icon Lines
+.luxury-burger {
+    width: 20px;
+    height: 12px;
+    position: relative;
+    cursor: pointer;
+
+    span {
+        display: block;
+        position: absolute;
+        height: 2px;
+        width: 100%;
+        background: $text-mauve-dark;
+        left: 0;
+        transition: all 0.25s $ease-out-quint;
+
+        &:nth-child(1) {
+            top: 0px;
+        }
+
+        &:nth-child(2) {
+            top: 5px;
+        }
+
+        &:nth-child(3) {
+            top: 10px;
+        }
+    }
+
+    &.open span {
+        &:nth-child(1) {
+            top: 5px;
+            transform: rotate(135deg);
+        }
+
+        &:nth-child(2) {
+            opacity: 0;
+            left: -10px;
+        }
+
+        &:nth-child(3) {
+            top: 5px;
+            transform: rotate(-135deg);
+        }
+    }
+}
+
+// Tablet and Mobile Dropdown Navigation Drawer Adjustment
+@media (max-width: 1199.98px) {
+    .navbar-collapse {
+        background-color: $white;
+        position: absolute;
+        top: 100%; // Opens perfectly flush from the bottom of the navigation bar
+        left: 0;
+        width: 100%;
+        padding: 1rem 1.75rem 2rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: opacity 0.3s ease, transform 0.35s $ease-out-quint;
+        pointer-events: none;
+
+        &.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .navbar-nav {
+            align-items: flex-start !important; // Left-aligns navigation items for better readability on mobile
+            width: 100%;
+
+            .nav-item {
+                width: 100%;
+
+                &:not(:last-child) {
+                    border-bottom: 1px solid rgba($text-mauve-dark, 0.05);
+                }
+            }
+
+            .nav-link-anchor {
+                width: 100%;
+                padding: 0.9rem 0;
+                display: block;
+
+                &::after {
+                    display: none;
+                }
+
+                // Hide desktop line animations on mobile layouts
+            }
+
+            .nav-cta-item {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-cta-pill {
+                width: 100%;
+                margin-top: 0.5rem;
+                padding: 0.8rem 0;
+            }
+        }
+    }
+}

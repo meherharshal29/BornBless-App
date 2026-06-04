@@ -1,0 +1,158 @@
+<section id="home" class="hero-split-section d-flex align-items-center">
+  <div class="container-fluid px-3 px-sm-4 px-md-5">
+    <div class="row g-4 g-xl-5 align-items-center">
+      <div class="col-12 col-lg-6">
+        <div
+          class="video-frame-wrapper position-relative overflow-hidden shadow-lg rounded-4"
+        >
+          <div class="video-overlay position-absolute inset-0"></div>
+
+          <video
+            #heroVideo
+            autoplay
+            muted
+            loop
+            playsinline
+            class="hero-embedded-video w-100 h-100 object-fit-cover"
+          >
+            <source
+              src="assets/videos/1103909_1080p_4k_3840x2160.mp4"
+              type="video/mp4"
+            />
+            Your browser does not support the video tag.
+          </video>
+
+          <div
+            class="floating-badge position-absolute d-flex align-items-center gap-2 px-3 py-2"
+          >
+            <span class="pulse-dot"></span>
+            <span
+              class="text-uppercase tracking-widest fw-semibold font-xs text-white"
+              >Live From Bliss Studio</span
+            >
+          </div>
+
+          <button
+            type="button"
+            class="video-control-btn position-absolute d-flex align-items-center justify-content-center border-0"
+            (click)="toggleVideoPlayback(heroVideo)"
+            [attr.aria-label]="isVideoPlaying ? 'Pause Video' : 'Play Video'"
+          >
+            <svg
+              *ngIf="isVideoPlaying"
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              fill="currentColor"
+              class="bi bi-pause-fill text-white"
+              viewBox="0 0 16 16"
+            >
+              <path
+                d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5zm5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5z"
+              />
+            </svg>
+            <svg
+              *ngIf="!isVideoPlaying"
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              fill="currentColor"
+              class="bi bi-play-fill text-white ms-0.5"
+              viewBox="0 0 16 16"
+            >
+              <path
+                d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <div class="info-content-panel ps-xl-3 mt-2 mt-lg-0">
+          <span
+            class="text-uppercase tracking-widest subtitle-accent fw-bold d-block mb-2"
+            >Welcome To 11BornBliss</span
+          >
+          <h1
+            class="display-5 fw-light text-uppercase tracking-tight text-dark mb-3 mb-md-4 headline-text"
+          >
+            Where Luxury Meets <br /><span class="fw-semibold text-gradient"
+              >Pure Celebration</span
+            >
+          </h1>
+          <p class="lead-text fw-light text-muted mb-4 text-balanced">
+            We simplify upscale maternal recuperation, traditional postnatal
+            healing pathways, and bespoke infant care therapies into a flawless,
+            stress-free wellness journey.
+          </p>
+
+          <div class="row g-3 g-sm-4 feature-grid-wrapper">
+            <div class="col-12 col-sm-6">
+              <div
+                class="feature-meta-card p-3 p-sm-4 h-100 d-flex flex-column justify-content-start"
+              >
+                <div
+                  class="icon-circle mb-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                >
+                  <span class="step-number fw-bold">01</span>
+                </div>
+                <h3
+                  class="h6 fw-semibold text-dark text-uppercase tracking-wide mb-2 card-sub-title"
+                >
+                  Bespoke Approach
+                </h3>
+                <p class="font-sm text-muted fw-light mb-0 lh-base">
+                  Select your treatment pipeline; our concierge maps layout
+                  matrices, manages organic tools, and dispatches specialists
+                  directly to your suite.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6">
+              <div
+                class="feature-meta-card p-3 p-sm-4 h-100 d-flex flex-column justify-content-start"
+              >
+                <div
+                  class="icon-circle mb-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    fill="currentColor"
+                    class="bi bi-shield-check"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      d="M5.338 1.59a61 61 0 0 0-2.837.856.481.481 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.7 10.7 0 0 0 2.287 2.233c.346.244.652.244 1 .006a10.7 10.7 0 0 0 2.287-2.233c1.527-1.998 2.807-5.03 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855a.55.55 0 0 0-.178 0zM7.5 11.707 4.646 8.854a.5.5 0 1 1 .708-.708L7.5 10.293l4.646-4.647a.5.5 0 0 1 .708.708z"
+                    />
+                  </svg>
+                </div>
+                <h3
+                  class="h6 fw-semibold text-dark text-uppercase tracking-wide mb-2 card-sub-title"
+                >
+                  The Sanctuary Safe
+                </h3>
+                <p class="font-sm text-muted fw-light mb-0 lh-base">
+                  100% natural cold-pressed elixirs, certified hypoallergenic
+                  elements, and rigorous medical wellness screening diagnostics.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 mt-md-5 pt-1 text-center text-sm-start">
+            <a
+              class="hero-primary-cta text-decoration-none text-uppercase fw-semibold text-white d-inline-block shadow-sm"
+              href="#showcase-ecosystem"
+            >
+              Explore Our Pathways
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
